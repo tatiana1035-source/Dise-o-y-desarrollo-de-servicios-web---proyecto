@@ -32,21 +32,24 @@ const generateToken = (payload) => {
 // Registrar usuario nuevo
   
 const registerUser = async (userData, userRepository) => {
-  const { nombre, email, password, rol } = userData;
+  const { nombre, email, password } = userData;   // el rol ya no se toma del cuerpo
 
-  
-  const existing = await userRepository.findByEmail(email);
-  if (existing) {
-    throw new Error('El correo electrónico ya está registrado.');
-  }
+  if (!nombre?.trim() || !email?.trim() || !password)
+    throw new Error('Nombre, correo y contraseña son obligatorios.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+    throw new Error('El correo electrónico no es válido.');
+  if (password.length < 8)
+    throw new Error('La contraseña debe tener al menos 8 caracteres.');
+
+  const existing = await userRepository.findByEmail(email.trim());
+  if (existing) throw new Error('El correo electrónico ya está registrado.');
 
   const hashedPassword = await hashPassword(password);
-
   const newUser = await userRepository.create({
-    nombre,
-    email,
+    nombre: nombre.trim(),
+    email: email.trim(),
     password: hashedPassword,
-    rol: rol || 'cliente',
+    rol: 'cliente',        // todo registro público entra con el rol mínimo
   });
 
   return { id: newUser.id, nombre: newUser.nombre, email: newUser.email };

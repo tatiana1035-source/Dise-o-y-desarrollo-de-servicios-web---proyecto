@@ -1,11 +1,11 @@
 // ============================================================
 // auth.controller.js
 // Controlador de autenticación
+// Repositorio: https://github.com/tatiana1035-source/Dise-o-y-desarrollo-de-servicios-web---proyecto.git
 // ============================================================
 
 const authService    = require('../services/auth.service');
-const UserRepository = require('../repositories/user.repository'); // Nombre del repositorio real
-
+const UserRepository = require('../repositories/user.repository'); 
 const register = async (req, res) => {
   try {
     const user = await authService.registerUser(req.body, UserRepository);

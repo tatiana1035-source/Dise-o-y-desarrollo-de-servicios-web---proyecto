@@ -104,29 +104,4 @@ router.put('/:id', usuariosController.actualizarUsuario);
  */
 router.delete('/:id', usuariosController.eliminarUsuario);
 
-/**
- * @swagger
- * /usuarios/login:
- *   post:
- *     summary: Iniciar sesión
- *     tags: [Usuarios]
- *     requestBody:
- *       required: true
- *       content:
- *         application/json:
- *           schema:
- *             type: object
- *             properties:
- *               correo:
- *                 type: string
- *               clave:
- *                 type: string
- *     responses:
- *       200:
- *         description: Login exitoso, retorna token JWT
- *       401:
- *         description: Credenciales inválidas
- */
-router.post('/login', usuariosController.loginUsuario);
-
 module.exports = router;

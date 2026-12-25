@@ -55,17 +55,3 @@ exports.eliminarUsuario = async (req, res) => {
     res.json({ message: 'Usuario eliminado correctamente' });
   } catch (err) { res.status(500).json({ error: err.message }); }
 };
-
-// Login de usuario
-exports.loginUsuario = async (req, res) => {
-  const { correo, clave } = req.body;
-  try {
-    const [results] = await db.query('SELECT * FROM usuarios WHERE correo=?', [correo]);
-    if (!results.length) return res.status(401).json({ message: 'Credenciales inválidas' });
-    const usuario = results[0];
-    const match = await bcrypt.compare(clave, usuario.clave);
-    if (!match) return res.status(401).json({ message: 'Credenciales inválidas' });
-    const token = jwt.sign({ id: usuario.id, rol: usuario.rol }, process.env.JWT_SECRET, { expiresIn: '1h' });
-    res.json({ message: 'Login exitoso', token });
-  } catch (err) { res.status(500).json({ error: err.message }); }
-};
